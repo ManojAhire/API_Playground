@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Public API Playground – Explore live data from Dog, Joke, User, and Post APIs in one beautiful page."
+    />
+    <title>Public API Playground</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- ───────────── HEADER ───────────── -->
+    <header class="site-header">
+      <div class="header-glow"></div>
+      <div class="container">
+        <div class="header-badge">Live APIs</div>
+        <h1 class="site-title">
+          Public API <span class="gradient-text">Playground</span>
+        </h1>
+        <p class="site-subtitle">
+          Explore real-time data from four public APIs — click a card to fetch
+          live results instantly.
+        </p>
+      </div>
+    </header>
+
+    <!-- ───────────── MAIN GRID ───────────── -->
+    <main class="container">
+      <div class="cards-grid">
+
+        <!-- ── CARD 1: Dog Finder ── -->
+        <article class="card" id="card-dog" aria-label="Dog Finder">
+          <div class="card-header">
+            <div class="card-icon">🐶</div>
+            <div>
+              <h2 class="card-title">Dog Finder</h2>
+              <p class="card-endpoint">dog.ceo/api</p>
+            </div>
+          </div>
+          <p class="card-desc">
+            Fetch a random dog image and auto-detect the breed from the URL.
+          </p>
+          <button class="btn btn-primary" id="btn-dog">
+            <span class="btn-icon">🎲</span> Get Dog
+          </button>
+
+          <!-- Result area -->
+          <div class="result-area" id="result-dog">
+            <div class="placeholder-hint">Hit <strong>Get Dog</strong> to load a pup!</div>
+          </div>
+
+          <!-- Dog-specific extra controls (hidden until first fetch) -->
+          <div class="extra-controls hidden" id="dog-extras">
+            <button class="btn btn-secondary" id="btn-copy-url">
+              📋 Copy Image URL
+            </button>
+            <span class="copy-feedback hidden" id="copy-feedback">Copied!</span>
+          </div>
+        </article>
+
+        <!-- ── CARD 2: Joke Generator ── -->
+        <article class="card" id="card-joke" aria-label="Joke Generator">
+          <div class="card-header">
+            <div class="card-icon">🃏</div>
+            <div>
+              <h2 class="card-title">Joke Generator</h2>
+              <p class="card-endpoint">official-joke-api.appspot.com</p>
+            </div>
+          </div>
+          <p class="card-desc">
+            Pull a random joke — setup &amp; punchline — and keep them coming.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btn-joke">
+              <span class="btn-icon">😄</span> Get Joke
+            </button>
+            <button class="btn btn-secondary hidden" id="btn-next-joke">
+              ⏭ Next Joke
+            </button>
+          </div>
+
+          <div class="result-area" id="result-joke">
+            <div class="placeholder-hint">Hit <strong>Get Joke</strong> to laugh a little!</div>
+          </div>
+        </article>
+
+        <!-- ── CARD 3: Random User Profile ── -->
+        <article class="card" id="card-user" aria-label="Random User Profile">
+          <div class="card-header">
+            <div class="card-icon">👤</div>
+            <div>
+              <h2 class="card-title">Random User Profile</h2>
+              <p class="card-endpoint">randomuser.me/api</p>
+            </div>
+          </div>
+          <p class="card-desc">
+            Generate a realistic random user complete with photo &amp; details.
+          </p>
+          <button class="btn btn-primary" id="btn-user">
+            <span class="btn-icon">🔀</span> Get User
+          </button>
+
+          <div class="result-area" id="result-user">
+            <div class="placeholder-hint">Hit <strong>Get User</strong> to meet someone new!</div>
+          </div>
+        </article>
+
+        <!-- ── CARD 4: JSONPlaceholder Posts ── -->
+        <article class="card" id="card-posts" aria-label="JSONPlaceholder Posts">
+          <div class="card-header">
+            <div class="card-icon">📝</div>
+            <div>
+              <h2 class="card-title">JSONPlaceholder Posts</h2>
+              <p class="card-endpoint">jsonplaceholder.typicode.com</p>
+            </div>
+          </div>
+          <p class="card-desc">
+            Fetch 3 random placeholder posts — titles &amp; bodies included.
+          </p>
+          <button class="btn btn-primary" id="btn-posts">
+            <span class="btn-icon">📰</span> Get Posts
+          </button>
+
+          <div class="result-area" id="result-posts">
+            <div class="placeholder-hint">Hit <strong>Get Posts</strong> to load content!</div>
+          </div>
+        </article>
+
+      </div><!-- /cards-grid -->
+    </main>
+
+    <!-- ───────────── FOOTER ───────────── -->
+    <footer class="site-footer">
+      <div class="container">
+        <p>Public API Playground &mdash; Built with ❤️ using HTML, CSS &amp; Vanilla JS</p>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+  </body>
+</html>
